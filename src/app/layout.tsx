@@ -1,90 +1,55 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Kalam } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { Analytics } from "@vercel/analytics/react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const sans = Schibsted_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
+const pen = Kalam({ variable: "--font-pen", subsets: ["latin"], weight: ["400", "700"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "AI and automation engineer. Five years of automations that saved $300K+ a year, now building LLM agents companies can trust. Paste a job description to see the fit.";
 
 export const metadata: Metadata = {
-  title: "Gokulkrishna A | Applied AI · Product · GTM",
-  description: "Applied AI, Product, and GTM professional with 5+ years bridging technical depth and market execution. Shipped AI and automation products across healthcare and BPO. MS CS at Binghamton University.",
-  keywords: ["Gokulkrishna A", "Applied AI", "AI Product Manager", "GTM Strategy", "AI Product", "Go-to-Market", "Automation", "LLM Products", "AI Agents", "Product Management", "Binghamton University", "Python", "Next.js"],
+  metadataBase: new URL("https://gokulai.dev"),
+  title: "Gokulkrishna A, AI and automation engineer",
+  description,
   authors: [{ name: "Gokulkrishna A" }],
+  keywords: ["Gokulkrishna A", "AI engineer", "forward deployed engineer", "automation engineer", "LLM agents", "RevOps"],
   openGraph: {
-    title: "Gokulkrishna A | Applied AI · Product · GTM",
-    description: "Applied AI, Product, and GTM professional shipping AI-powered products that move markets.",
+    title: "Gokulkrishna A, AI and automation engineer",
+    description,
     type: "website",
     url: "https://gokulai.dev",
-    images: [
-      {
-        url: "https://gokulai.dev/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Gokulkrishna A - AI & Automation Engineer",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gokulkrishna A | Applied AI · Product · GTM",
-    description: "Applied AI, Product, and GTM professional shipping AI-powered products that move markets.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
+  twitter: { card: "summary", title: "Gokulkrishna A, AI and automation engineer", description },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.ico" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#020408] text-white`}
-      >
+    <html lang="en">
+      <body className={`${sans.variable} ${pen.variable}`}>
         <Script
           data-goatcounter="https://agokulakrishna.goatcounter.com/count"
           src="//gc.zgo.at/count.js"
           strategy="afterInteractive"
         />
-        <Script id="evolve-config" strategy="afterInteractive">
-          {`
-            window._evolveConfig = {
-              widgetId:"72535125-0b5f-4408-b2da-2ee4ffdb2347",
-              apiKey: "0204838d-939c-4ec5-bb3e-4b7fbe58f1bd"
-            };
-          `}
+        <Script id="messagematch-config" strategy="afterInteractive">
+          {`window._evolveConfig = {
+            widgetId: "97e1d818-ec12-4b86-a385-a459da3fb00e",
+            apiKey: "f4d317cb-89d6-45dd-bdcc-f3a5c638dd02"
+          };`}
         </Script>
-        <Script src="https://evolvecopy.webadmin-503.workers.dev/widget.main.js" />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <Analytics />
-        </ThemeProvider>
+        <Script src="https://cdn.messagematch.ai/widget.main.js" strategy="afterInteractive" />
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
+        <Analytics />
       </body>
-    </html >
+    </html>
   );
 }

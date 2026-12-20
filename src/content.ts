@@ -120,10 +120,10 @@ export const JOBS: Job[] = [
     id: "mm",
     org: "Message Match",
     role: "Automation and RevOps",
-    years: "2026 to now",
+    years: "May 2026",
     place: "New York",
     evidence: [
-      { id: "mm-lifecycle", text: "Building the CRM side of a product-led funnel: in-app events drive lifecycle stages, activation scoring and nurture workflows." },
+      { id: "mm-lifecycle", text: "Planned the CRM side of a product-led funnel: in-app events drive lifecycle stages, activation scoring and nurture workflows." },
       { id: "mm-reactivation", text: "Designed the segmentation and reactivation campaign that routes each dormant user by how far they got in setup." },
     ],
   },

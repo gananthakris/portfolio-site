@@ -132,9 +132,9 @@ img { max-width: 100%; height: auto; display: block; }
 .work .pen { margin-top: 2px; }
 .work-what { margin: 0 0 8px; max-width: var(--measure); }
 .stack { color: var(--ink-soft); font-size: .95rem; margin: 18px 0 8px; }
-.work-links { margin: 0; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.work-links { margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 .tagline { font-weight: 500; color: var(--ink-soft); }
-.demo-note { margin: 10px 0 0; font-size: .88rem; color: var(--ink-soft); }
+.demo-note { margin: 8px 0 20px; font-size: .88rem; color: var(--ink-soft); }
 .work-shot { align-self: start; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--sheet); }
 .work-shot img { width: 100%; }
 

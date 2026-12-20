@@ -40,12 +40,6 @@ export default function Home() {
                   {w.name} <span className="tagline">- {w.tagline}</span>
                 </h3>
                 <p className="work-what">{w.what}</p>
-                <ul className="lines">
-                  {w.evidence.map((e) => (
-                    <Line key={e.id} item={e} />
-                  ))}
-                </ul>
-                <p className="stack">Built with {w.stack}</p>
                 <p className="work-links">
                   {w.demo && (
                     <a href={w.demo} target="_blank" rel="noopener" className="btn btn-ink">
@@ -59,6 +53,12 @@ export default function Home() {
                   ))}
                 </p>
                 {w.demo && <p className="demo-note">Free hosting: the demo can take up to a minute to wake up.</p>}
+                <ul className="lines">
+                  {w.evidence.map((e) => (
+                    <Line key={e.id} item={e} />
+                  ))}
+                </ul>
+                <p className="stack">Built with {w.stack}</p>
               </div>
               {w.image && (
                 <div className="work-shot">

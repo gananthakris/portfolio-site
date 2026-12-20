@@ -55,6 +55,65 @@ export const WORK: Work[] = [
     ],
   },
   {
+    id: "rag",
+    name: "Agentic RAG policy assistant",
+    what:
+      "An assistant that answers employees' questions from company policies (fictional logistics company, real build). It searches, grades its own results, rewrites the question when the match is weak, and cites the exact passage behind every answer. It only searches what the asker is allowed to read.",
+    stack: "Python, Qdrant, FastEmbed, BM25, cross-encoder reranking, Claude, FastAPI, React, Docker",
+    links: [{ label: "Code and evals on GitHub", href: "https://github.com/gananthakris/agentic-rag-assistant" }],
+    image: {
+      src: "/work/rag-ask.png",
+      alt: "Policy assistant answering a question with a cited source passage and the search, grade and rewrite steps behind it",
+      width: 2880,
+      height: 1800,
+    },
+    evidence: [
+      { id: "rag-quality", text: "Hybrid search plus a reranker puts the right policy section in the top 5 for 98% of 41 test questions, against 85% for keyword search alone." },
+      { id: "rag-selfgrade", text: "Self-grading retrieval: a weak match triggers a rewritten query, and questions the policies don't cover get a plain answer that says so." },
+      { id: "rag-cite", text: "Every answer cites its passage; a citation the model didn't actually retrieve is dropped before anyone sees it." },
+      { id: "rag-acl", text: "Access control lives inside retrieval: zero restricted passages leaked across every search mode in the eval suite." },
+    ],
+  },
+  {
+    id: "opsflow",
+    name: "Governed IT automation platform",
+    what:
+      "A workflow platform that automates joiner, mover and leaver work across HR, identity and service desk systems (fictional energy company, real build). Safe steps run on their own; risky ones wait for the right approver; every action is audited.",
+    stack: "Python, LangGraph, MCP, Claude, FastAPI, PostgreSQL, React, Docker Compose",
+    links: [{ label: "Code and docs on GitHub", href: "https://github.com/gananthakris/digital-transformation-platform" }],
+    image: {
+      src: "/work/opsflow-run.png",
+      alt: "A new-hire run with a Security approval recorded, a failed device order during a service desk outage, and a retry button",
+      width: 2880,
+      height: 2000,
+    },
+    evidence: [
+      { id: "ops-mcp", text: "LangGraph workflows reach every system only through MCP servers, so adding a system means adding a server, not rewriting the workflow." },
+      { id: "ops-approve", text: "A policy engine in plain code sends high and critical actions to the right approver. The model proposes steps; it can't skip approval, and nobody approves their own request." },
+      { id: "ops-recover", text: "Checkpoints in PostgreSQL after every step, plus idempotency keys: a run that crashes right after a write resumes without repeating it." },
+      { id: "ops-audit", text: "Hash-chained audit log of every decision and system call, with tamper detection. 26 tests, run on both SQLite and PostgreSQL." },
+    ],
+  },
+  {
+    id: "analyst",
+    name: "Multi-agent financial analyst",
+    what:
+      "A small equity research team made of agents (fictional fund and companies, real build). Research agents read calls and filings, financial agents compute the numbers, a risk analyst combines both and a writer drafts the brief.",
+    stack: "Python, LangGraph, asyncio, Claude, FastAPI, React, Docker",
+    links: [{ label: "Code and docs on GitHub", href: "https://github.com/gananthakris/multi-agent-financial-analyst" }],
+    image: {
+      src: "/work/analyst-brief.png",
+      alt: "Research brief comparing two companies, with a timeline showing research and financial agents running in parallel",
+      width: 2880,
+      height: 2000,
+    },
+    evidence: [
+      { id: "fa-parallel", text: "A LangGraph supervisor fans agents out in parallel with async Python: about 5 seconds of agent work finishes in 1.5." },
+      { id: "fa-ground", text: "Numbers come from code, not the model. A fact check traces every figure in the brief to the data and sends unsupported drafts back to the writer." },
+      { id: "fa-resume", text: "When one agent fails, the others keep their results and a resume reruns only the failed one, even after a restart." },
+    ],
+  },
+  {
     id: "nyc",
     name: "NYC building incentive eligibility engine",
     what:
@@ -73,12 +132,6 @@ export const WORK: Work[] = [
       { id: "nyc-rules", text: "Turned dense program rules into an explainable rule engine: every result says which criteria passed and failed." },
     ],
   },
-];
-
-export const BUILDING = [
-  { name: "Multi-agent financial analyst", what: "Research, analysis and risk agents that write a company brief together." },
-  { name: "Agentic RAG assistant", what: "Answers questions over internal documents with sources and access control." },
-  { name: "Digital transformation platform", what: "Process discovery to automation roadmap for operations teams." },
 ];
 
 export const JOBS: Job[] = [
@@ -158,30 +211,32 @@ export type Skill = {
 export type Gap = { id: string; label: string; pattern: RegExp; note: string };
 
 export const SKILLS: Skill[] = [
-  { id: "python", label: "Python", pattern: /\bpython\b/i, evidence: ["inv-extract", "nyc-build", "tu-ship"] },
-  { id: "llm", label: "LLM applications", pattern: /\bllms?\b|large language|generative ai|gen ?ai|\bgpt|claude|openai|anthropic|gemini|prompt/i, evidence: ["inv-extract", "inv-agent"] },
-  { id: "agents", label: "AI agents and tool use", pattern: /\bagent(s|ic)?\b|tool (use|calling)|function calling|multi-agent|autonomous/i, evidence: ["inv-agent", "inv-guard"] },
+  { id: "python", label: "Python", pattern: /\bpython\b/i, evidence: ["inv-extract", "fa-parallel", "nyc-build", "tu-ship"] },
+  { id: "llm", label: "LLM applications", pattern: /\bllms?\b|large language|generative ai|gen ?ai|\bgpt|claude|openai|anthropic|gemini|prompt/i, evidence: ["inv-extract", "inv-agent", "rag-cite", "fa-ground"] },
+  { id: "agents", label: "AI agents and tool use", pattern: /\bagent(s|ic)?\b|tool (use|calling)|function calling|multi-agent|autonomous/i, evidence: ["inv-agent", "fa-parallel", "ops-mcp", "inv-guard"] },
+  { id: "rag", label: "RAG and search", pattern: /\brag\b|retrieval|vector|embedding|semantic search|rerank|knowledge base/i, evidence: ["rag-quality", "rag-selfgrade", "rag-acl"] },
+  { id: "orchestration", label: "Agent orchestration (LangGraph, MCP)", pattern: /langgraph|langchain|crewai|autogen|orchestrat|\bmcp\b|model context protocol|multi-agent|state machine/i, evidence: ["fa-parallel", "ops-mcp", "ops-recover"] },
+  { id: "governance", label: "Access control and audit", pattern: /access control|\brbac\b|permission|audit|compliance|governance|soc ?2|\bsecurity\b/i, evidence: ["rag-acl", "ops-approve", "ops-audit"] },
   { id: "extraction", label: "Document AI and extraction", pattern: /\bocr\b|\bidp\b|extraction|unstructured|\bpdfs?\b|document (ai|processing|understanding)|computer vision/i, evidence: ["inv-extract", "sg-extract"] },
-  { id: "evals", label: "Testing and evaluation", pattern: /\bevals?\b|evaluation|\btest(s|ing)?\b|\bqa\b|quality|reliab/i, evidence: ["inv-tests", "nyc-tests", "tu-speed"] },
-  { id: "safety", label: "Guardrails and AI safety", pattern: /guardrail|safety|prompt injection|responsible ai|hallucinat|trust(worthy)?\b|human[- ]in[- ]the[- ]loop/i, evidence: ["inv-guard"] },
+  { id: "evals", label: "Testing and evaluation", pattern: /\bevals?\b|evaluation|\btest(s|ing)?\b|\bqa\b|quality|reliab/i, evidence: ["rag-quality", "inv-tests", "ops-audit", "nyc-tests"] },
+  { id: "safety", label: "Guardrails and AI safety", pattern: /guardrail|safety|prompt injection|responsible ai|hallucinat|trust(worthy)?\b|human[- ]in[- ]the[- ]loop/i, evidence: ["inv-guard", "ops-approve", "rag-acl", "fa-ground"] },
   { id: "customers", label: "Working directly with customers", pattern: /customer|client|stakeholder|forward[- ]deployed|\bfield\b|consult|user research|onsite|on-site/i, evidence: ["tu-discovery", "sg-demos", "vr-client"] },
   { id: "discovery", label: "Discovery and requirements", pattern: /discovery|requirements|scoping|\bscope\b|problem definition|translate business/i, evidence: ["tu-discovery", "sg-own"] },
   { id: "automation", label: "Workflow and process automation", pattern: /automat|\brpa\b|workflow|uipath|automation anywhere|business process|operations/i, evidence: ["tu-ship", "sg-savings", "vr-client"] },
-  { id: "integrations", label: "APIs and integrations", pattern: /\bapis?\b|integrat|\brest\b|webhook|\bsdk/i, evidence: ["tu-crm", "inv-ship", "mm-lifecycle"] },
+  { id: "integrations", label: "APIs and integrations", pattern: /\bapis?\b|integrat|\brest\b|webhook|\bsdk/i, evidence: ["ops-mcp", "tu-crm", "inv-ship", "mm-lifecycle"] },
   { id: "crm", label: "CRM and go-to-market systems", pattern: /\bcrm\b|salesforce|hubspot|gohighlevel|revops|go-to-market|\bgtm\b|lifecycle|marketing automation/i, evidence: ["tu-crm", "mm-lifecycle", "mm-reactivation"] },
-  { id: "deploy", label: "Cloud deployment", pattern: /\bcloud\b|\bgcp\b|\baws\b|azure|deploy|docker|container|production/i, evidence: ["nyc-build", "inv-ship"] },
-  { id: "web", label: "Full-stack web", pattern: /react|typescript|next\.?js|front-?end|full[- ]stack|javascript|fastapi|back-?end|web app/i, evidence: ["inv-ship"] },
-  { id: "data", label: "SQL and data", pattern: /\bsql\b|data (model|pipeline|analysis|engineering)|pandas|analytics|dashboard|visuali[sz]/i, evidence: ["nyc-rules", "inv-ship"] },
+  { id: "deploy", label: "Cloud deployment", pattern: /\bcloud\b|\bgcp\b|\baws\b|azure|deploy|docker|container|production/i, evidence: ["nyc-build", "inv-ship", "ops-recover"] },
+  { id: "web", label: "Full-stack web", pattern: /react|typescript|next\.?js|front-?end|full[- ]stack|javascript|fastapi|back-?end|web app/i, evidence: ["inv-ship", "rag-cite"] },
+  { id: "data", label: "SQL and data", pattern: /\bsql\b|data (model|pipeline|analysis|engineering)|pandas|analytics|dashboard|visuali[sz]/i, evidence: ["fa-ground", "nyc-rules", "inv-ship"] },
   { id: "impact", label: "Measurable business impact", pattern: /\broi\b|impact|cost|savings|metrics|\bkpis?\b|business value|outcomes/i, evidence: ["sg-savings", "tu-ship", "sg-time"] },
   { id: "ownership", label: "End-to-end ownership", pattern: /end[- ]to[- ]end|ownership|\bown(s|ing)?\b|product (manage|owner|sense|thinking)|roadmap|autonomy/i, evidence: ["sg-own", "inv-handover"] },
   { id: "prototype", label: "Fast prototypes and demos", pattern: /prototyp|\bpocs?\b|proof of concept|\bdemos?\b|0 ?(to|-) ?1|zero to one|fast[- ]paced|startup|ambigu/i, evidence: ["sg-demos", "nyc-build"] },
   { id: "handover", label: "Documentation and enablement", pattern: /documentation|runbook|training|enablement|hand-?off|handover|onboard|technical writing/i, evidence: ["inv-handover", "sg-lead"] },
   { id: "lead", label: "Leadership and mentoring", pattern: /mentor|leadership|team lead|\blead (a|the)\b|coach/i, evidence: ["sg-lead", "sg-own"] },
-  { id: "domain", label: "Healthcare or finance operations", pattern: /healthcare|health ?tech|finance|financial|fintech|accounts payable|insurance|claims|real estate/i, evidence: ["sg-time", "inv-extract", "nyc-rules"] },
+  { id: "domain", label: "Healthcare or finance operations", pattern: /healthcare|health ?tech|finance|financial|fintech|accounts payable|insurance|claims|real estate/i, evidence: ["sg-time", "inv-extract", "fa-ground", "nyc-rules"] },
 ];
 
 export const GAPS: Gap[] = [
-  { id: "rag", label: "RAG and vector search", pattern: /\brag\b|retrieval|vector|embedding/i, note: "Not shipped to production yet. An agentic RAG assistant is my current build." },
   { id: "k8s", label: "Kubernetes", pattern: /kubernetes|\bk8s\b/i, note: "I deploy with Docker, Cloud Run and Render. I haven't run Kubernetes in production." },
   { id: "training", label: "Training or fine-tuning models", pattern: /fine-?tun|train(ing)? (models|llms)|pytorch|tensorflow|deep learning|\bml ops\b|mlops/i, note: "I build on hosted models. I haven't trained or fine-tuned models in production." },
   { id: "langs", label: "Go, Rust, Java or C++", pattern: /\bgolang\b|\brust\b|\bjava\b(?!script)|c\+\+|\bscala\b/i, note: "I work in Python and TypeScript day to day; the others only from coursework." },
@@ -193,7 +248,7 @@ export const ROLES = [
     id: "ai",
     label: "AI engineer",
     text:
-      "AI Engineer. Build LLM applications and AI agents in Python with tool calling. Structured document extraction, evaluation and testing, guardrails against prompt injection. Deploy to the cloud with Docker. Work with product on measurable impact.",
+      "AI Engineer. Build LLM applications and AI agents in Python with tool calling, RAG over company knowledge, and multi-agent orchestration with LangGraph. Structured document extraction, evaluation and testing, guardrails against prompt injection. Deploy to the cloud with Docker. Work with product on measurable impact.",
   },
   {
     id: "fde",

@@ -135,9 +135,6 @@ img { max-width: 100%; height: auto; display: block; }
 .work-links { margin: 0; display: flex; gap: 20px; flex-wrap: wrap; }
 .work-shot { align-self: start; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--sheet); }
 .work-shot img { width: 100%; }
-.building { border-top: 2px solid var(--ink); padding: 32px 0 0; }
-.building ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; color: var(--ink-soft); }
-.building strong { color: var(--ink); }
 
 /* Track record */
 .job { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 2px solid var(--ink); }
@@ -168,12 +165,12 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 1000px) {
   .hero-grid, .report-grid, .work { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .process { grid-template-columns: repeat(2, 1fr); }
+  .matches, .process { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (max-width: 760px) {
   .hero { padding: 44px 0 56px; }
   .line { grid-template-columns: minmax(0, 1fr); }
-  .matches, .building ul, .process { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .portrait { width: 140px; height: 140px; }
   .check { padding: 20px; }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FitCheck, FitProvider, FitReport, Line } from "@/components/fit";
-import { BUILDING, EDUCATION, JOBS, PROCESS, PROFILE, WORK } from "@/content";
+import { EDUCATION, JOBS, PROCESS, PROFILE, WORK } from "@/content";
 
 export default function Home() {
   return (
@@ -65,16 +65,6 @@ export default function Home() {
               )}
             </article>
           ))}
-          <div className="building">
-            <h3 className="h3">Building now</h3>
-            <ul>
-              {BUILDING.map((b) => (
-                <li key={b.name}>
-                  <strong>{b.name}.</strong> {b.what}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 

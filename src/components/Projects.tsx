@@ -4,63 +4,101 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 
-const projects = [
+type Project = {
+  id: number;
+  title: string;
+  description: string;
+  problem: string;
+  solution: string;
+  impact: string[];
+  tech: string[];
+  status: "Completed" | "In Progress";
+  image: string | null;
+  github: string | null;
+  demo: string | null;
+};
+
+const projects: Project[] = [
   {
     id: 1,
-    title: "SplitBill — AI-Powered Bill Splitter",
+    title: "Intelligent Invoice Processing Agent",
     description:
-      "Mobile-first web app that scans any bill with your camera, uses OCR + AI to parse line items, and splits costs fairly across people.",
+      "Agent that extracts invoice data, validates the math, catches duplicates, checks the ERP and routes exceptions to a human for approval.",
     problem:
-      "Splitting bills at restaurants or shared expenses is tedious and error-prone — especially across multiple people with different orders.",
+      "Accounts payable teams re-key invoices by hand, miss duplicate payments and only find math or PO mismatches after money has already gone out.",
     solution:
-      "Built an AI-native product using Tesseract.js for on-device OCR, Supabase for real-time data, and a clean UX that lets users assign items and split in seconds.",
+      "A tool-calling agent with Pydantic schemas for every invoice field. It validates line totals, tax and grand total, fingerprints invoices to flag duplicates, queries a mock ERP over REST to match the PO and vendor, and sends anything that fails a check to a human approval queue.",
     impact: [
-      "Eliminates manual re-entry — photo to split in under 10 seconds",
-      "Runs OCR client-side with no image upload (privacy-first design decision)",
-      "Persistent split history via Supabase — usable across group trips",
+      "Structured extraction with Pydantic validation on every field",
+      "Deterministic checks for line math, tax and totals before any LLM judgment",
+      "Duplicate detection across vendor, invoice number, amount and date",
+      "Human-in-the-loop approval queue for every exception",
     ],
-    tech: ["Next.js 14", "Supabase", "Tesseract.js", "TypeScript", "Tailwind CSS"],
+    tech: ["Python", "Pydantic", "Tool Calling", "REST APIs", "FastAPI"],
     status: "Completed",
     image: null,
-    github: "https://github.com/gananthakris",
+    github: "https://github.com/gananthakris/invoice-processing-agent",
     demo: null,
   },
   {
     id: 2,
-    title: "Healthcare Ops Automation Platform",
+    title: "Multi-Agent Financial Analyst",
     description:
-      "Owned discovery, spec, and delivery of an automation platform that eliminated manual workflows across 3 healthcare back-office teams.",
+      "Supervisor-worker system where research, financial analysis, risk and report agents work together to produce a company analysis.",
     problem:
-      "Healthcare ops teams were spending 60%+ of their time on repetitive data entry, reconciliation, and reporting — leaving no capacity for patient-facing work.",
+      "A single LLM call cannot reliably research a company, run the numbers, weigh the risks and write a clean report in one pass.",
     solution:
-      "Led stakeholder discovery to map pain points, defined product requirements, and shipped a suite of automation bots integrated with the existing EHR and reporting systems.",
+      "A LangGraph supervisor routes work to specialist agents (research, financial analysis, risk assessment, report writer). Workers run concurrently with async Python, and checkpointing lets a long run resume after a failure instead of starting over.",
     impact: [
-      "Reduced average process handling time significantly across 3 operational teams",
-      "Standardized exception handling and audit logging — adopted as org-wide platform standard",
-      "Full lifecycle ownership: discovery → spec → build → launch → iteration",
+      "Supervisor-worker architecture with clear agent roles",
+      "Parallel worker execution with async Python",
+      "Checkpointed state so long runs resume after failure",
+      "Side-by-side LangGraph and CrewAI implementations",
     ],
-    tech: ["Automation Anywhere", "Python", "SQL", "API Integration"],
-    status: "Completed",
+    tech: ["LangGraph", "CrewAI", "Async Python", "Checkpointing"],
+    status: "In Progress",
     image: null,
     github: null,
     demo: null,
   },
   {
     id: 3,
-    title: "GTM Intelligence Layer — CRM Automation",
+    title: "Enterprise Agentic RAG Assistant",
     description:
-      "Built real-time GTM intelligence integrations connecting CRM, back-office data, and alerting — giving sales teams live pipeline visibility.",
+      "Assistant that answers questions from company policies and documents with hybrid search, reranking and cited, grounded answers.",
     problem:
-      "Sales and GTM teams at TaskUs were flying blind — CRM data was stale, manual updates lagged by hours, and reps had no real-time signal on deal status or escalations.",
+      "Employees cannot find answers buried in policy PDFs, and basic RAG bots return confident answers that are not backed by the source documents.",
     solution:
-      "Integrated Salesforce, Oracle CRM, and Google Chat APIs to create a live data pipeline — auto-populating CRM fields and surfacing alerts to reps in real time.",
+      "An agentic RAG pipeline that combines vector and keyword (hybrid) search, reranks results, grades its own retrieval and retries with a rewritten query when the context is weak. Every answer cites the passages it used.",
     impact: [
-      "GTM teams gained real-time pipeline visibility without manual CRM updates",
-      "Automated 20+ back-office workflows — freeing ops team capacity for higher-value work",
-      "Reduced time-to-alert on critical deal events from hours to seconds",
+      "Hybrid search (vector + BM25) with a reranking stage",
+      "Self-grading retrieval that rewrites the query when results are weak",
+      "Answers grounded with citations to source passages",
+      "RAG evaluation suite for retrieval and answer quality",
     ],
-    tech: ["Python", "Salesforce API", "Oracle CRM", "Google Chat API", "Automation Anywhere"],
-    status: "Completed",
+    tech: ["Vector DB", "Hybrid Search", "Reranking", "RAG Evaluation"],
+    status: "In Progress",
+    image: null,
+    github: null,
+    demo: null,
+  },
+  {
+    id: 4,
+    title: "Enterprise Digital Transformation Platform",
+    description:
+      "Client-facing agent platform with multiple tools, stateful workflows, permissions, approval gates, audit logs and failure recovery.",
+    problem:
+      "Enterprises will not put agents in front of real systems without role-based permissions, human sign-off on risky actions and a full record of what the agent did.",
+    solution:
+      "A FastAPI service that runs LangGraph workflows over tools exposed through MCP. Each action is checked against the user's role, risky steps pause for approval, every step is written to a PostgreSQL audit log and failed runs resume from their last checkpoint. Ships as Docker Compose.",
+    impact: [
+      "Tools exposed through Model Context Protocol (MCP) servers",
+      "Role-based permissions and approval gates on risky actions",
+      "Audit log of every agent step in PostgreSQL",
+      "Failure recovery from persisted workflow state",
+    ],
+    tech: ["FastAPI", "MCP", "LangGraph", "PostgreSQL", "Docker"],
+    status: "In Progress",
     image: null,
     github: null,
     demo: null,
@@ -85,11 +123,11 @@ export function Projects() {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 mx-auto rounded-full"></div>
           <p className="text-lg text-white/45 mt-4 max-w-2xl mx-auto">
-            Projects and work I've been building and learning from
+            Plug-and-play AI agent systems built for real enterprise workflows
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -300,7 +338,7 @@ export function Projects() {
 
                         <div>
                           <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase mb-2">
-                            Impact & Results
+                            Key Capabilities
                           </h3>
                           <ul className="space-y-2">
                             {project.impact.map((impact, idx) => (

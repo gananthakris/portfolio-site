@@ -68,7 +68,7 @@ export const WORK: Work[] = [
       height: 1800,
     },
     evidence: [
-      { id: "rag-quality", text: "Hybrid search plus a reranker puts the right policy section in the top 5 for 98% of 41 test questions, against 85% for keyword search alone." },
+      { id: "rag-quality", text: "Hybrid search plus a reranker puts the right policy section in the top 5 for 98% of 42 test questions, against 86% for keyword search alone." },
       { id: "rag-selfgrade", text: "Self-grading retrieval: a weak match triggers a rewritten query, and questions the policies don't cover get a plain answer that says so." },
       { id: "rag-cite", text: "Every answer cites its passage; a citation the model didn't actually retrieve is dropped before anyone sees it." },
       { id: "rag-acl", text: "Access control lives inside retrieval: zero restricted passages leaked across every search mode in the eval suite." },

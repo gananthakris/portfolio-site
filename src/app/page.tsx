@@ -36,7 +36,9 @@ export default function Home() {
           {WORK.map((w) => (
             <article key={w.id} className="work">
               <div className="work-text">
-                <h3 className="h3">{w.name}</h3>
+                <h3 className="h3">
+                  {w.name} <span className="tagline">- {w.tagline}</span>
+                </h3>
                 <p className="work-what">{w.what}</p>
                 <ul className="lines">
                   {w.evidence.map((e) => (
@@ -44,13 +46,19 @@ export default function Home() {
                   ))}
                 </ul>
                 <p className="stack">Built with {w.stack}</p>
-                {w.links.length > 0 && <p className="work-links">
+                <p className="work-links">
+                  {w.demo && (
+                    <a href={w.demo} target="_blank" rel="noopener" className="btn btn-ink">
+                      Live demo
+                    </a>
+                  )}
                   {w.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noopener" className="link">
                       {l.label}
                     </a>
                   ))}
-                </p>}
+                </p>
+                {w.demo && <p className="demo-note">Free hosting: the demo can take up to a minute to wake up.</p>}
               </div>
               {w.image && (
                 <div className="work-shot">

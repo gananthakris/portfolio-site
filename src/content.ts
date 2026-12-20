@@ -14,6 +14,8 @@ export type Job = {
 export type Work = {
   id: string;
   name: string;
+  tagline: string;
+  demo?: string;
   what: string;
   stack: string;
   links: { label: string; href: string }[];
@@ -34,7 +36,9 @@ export const PROFILE = {
 export const WORK: Work[] = [
   {
     id: "invoice",
-    name: "Invoice processing agent",
+    name: "InvoiceGuard",
+    tagline: "Invoice review agent",
+    demo: "https://invoiceguard-9h86.onrender.com",
     what:
       "An accounts payable tool for a mid-size manufacturer (fictional client, real build). It reads vendor invoices, checks them to the cent, catches duplicates, verifies vendors and purchase orders in the ERP, and sends each exception to a clerk with the reason and the next step.",
     stack: "Python, FastAPI, Claude, React, TypeScript, SQLite, Docker",
@@ -56,7 +60,9 @@ export const WORK: Work[] = [
   },
   {
     id: "rag",
-    name: "Agentic RAG policy assistant",
+    name: "PolicyPilot",
+    tagline: "Answers policy questions with sources",
+    demo: "https://policypilot-y3fu.onrender.com",
     what:
       "An assistant that answers employees' questions from company policies (fictional logistics company, real build). It searches, grades its own results, rewrites the question when the match is weak, and cites the exact passage behind every answer. It only searches what the asker is allowed to read.",
     stack: "Python, Qdrant, FastEmbed, BM25, cross-encoder reranking, Claude, FastAPI, React, Docker",
@@ -76,7 +82,9 @@ export const WORK: Work[] = [
   },
   {
     id: "opsflow",
-    name: "Governed IT automation platform",
+    name: "OpsFlow",
+    tagline: "New hire and leaver access automation",
+    demo: "https://opsflow-7xlg.onrender.com",
     what:
       "A workflow platform that automates joiner, mover and leaver work across HR, identity and service desk systems (fictional energy company, real build). Safe steps run on their own; risky ones wait for the right approver; every action is audited.",
     stack: "Python, LangGraph, MCP, Claude, FastAPI, PostgreSQL, React, Docker Compose",
@@ -96,7 +104,9 @@ export const WORK: Work[] = [
   },
   {
     id: "analyst",
-    name: "Multi-agent financial analyst",
+    name: "Research Desk",
+    tagline: "Multi-agent equity research",
+    demo: "https://research-desk-3xbb.onrender.com",
     what:
       "A small equity research team made of agents (fictional fund and companies, real build). Research agents read calls and filings, financial agents compute the numbers, a risk analyst combines both and a writer drafts the brief.",
     stack: "Python, LangGraph, asyncio, Claude, FastAPI, React, Docker",

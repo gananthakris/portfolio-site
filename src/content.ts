@@ -113,25 +113,6 @@ export const WORK: Work[] = [
       { id: "fa-resume", text: "When one agent fails, the others keep their results and a resume reruns only the failed one, even after a restart." },
     ],
   },
-  {
-    id: "nyc",
-    name: "NYC building incentive eligibility engine",
-    what:
-      "A decision tool for commercial real estate teams facing Local Law 97 carbon limits. Enter a building and it shows which energy incentives it qualifies for, what each is worth, and why.",
-    stack: "Python, rule engine, Streamlit, Plotly, Google Cloud Run",
-    links: [],
-    image: {
-      src: "/work/nyc-engine.png",
-      alt: "NYC incentive eligibility engine showing a building's eligible programs and estimated values",
-      width: 2880,
-      height: 1800,
-    },
-    evidence: [
-      { id: "nyc-build", text: "Built and deployed to Google Cloud Run in 8 days, about 3,500 lines." },
-      { id: "nyc-tests", text: "60 tests, 85% coverage, all passing." },
-      { id: "nyc-rules", text: "Turned dense program rules into an explainable rule engine: every result says which criteria passed and failed." },
-    ],
-  },
 ];
 
 export const JOBS: Job[] = [
@@ -211,29 +192,29 @@ export type Skill = {
 export type Gap = { id: string; label: string; pattern: RegExp; note: string };
 
 export const SKILLS: Skill[] = [
-  { id: "python", label: "Python", pattern: /\bpython\b/i, evidence: ["inv-extract", "fa-parallel", "nyc-build", "tu-ship"] },
+  { id: "python", label: "Python", pattern: /\bpython\b/i, evidence: ["inv-extract", "fa-parallel", "tu-ship"] },
   { id: "llm", label: "LLM applications", pattern: /\bllms?\b|large language|generative ai|gen ?ai|\bgpt|claude|openai|anthropic|gemini|prompt/i, evidence: ["inv-extract", "inv-agent", "rag-cite", "fa-ground"] },
   { id: "agents", label: "AI agents and tool use", pattern: /\bagent(s|ic)?\b|tool (use|calling)|function calling|multi-agent|autonomous/i, evidence: ["inv-agent", "fa-parallel", "ops-mcp", "inv-guard"] },
   { id: "rag", label: "RAG and search", pattern: /\brag\b|retrieval|vector|embedding|semantic search|rerank|knowledge base/i, evidence: ["rag-quality", "rag-selfgrade", "rag-acl"] },
   { id: "orchestration", label: "Agent orchestration (LangGraph, MCP)", pattern: /langgraph|langchain|crewai|autogen|orchestrat|\bmcp\b|model context protocol|multi-agent|state machine/i, evidence: ["fa-parallel", "ops-mcp", "ops-recover"] },
   { id: "governance", label: "Access control and audit", pattern: /access control|\brbac\b|permission|audit|compliance|governance|soc ?2|\bsecurity\b/i, evidence: ["rag-acl", "ops-approve", "ops-audit"] },
   { id: "extraction", label: "Document AI and extraction", pattern: /\bocr\b|\bidp\b|extraction|unstructured|\bpdfs?\b|document (ai|processing|understanding)|computer vision/i, evidence: ["inv-extract", "sg-extract"] },
-  { id: "evals", label: "Testing and evaluation", pattern: /\bevals?\b|evaluation|\btest(s|ing)?\b|\bqa\b|quality|reliab/i, evidence: ["rag-quality", "inv-tests", "ops-audit", "nyc-tests"] },
+  { id: "evals", label: "Testing and evaluation", pattern: /\bevals?\b|evaluation|\btest(s|ing)?\b|\bqa\b|quality|reliab/i, evidence: ["rag-quality", "inv-tests", "ops-audit", "tu-speed"] },
   { id: "safety", label: "Guardrails and AI safety", pattern: /guardrail|safety|prompt injection|responsible ai|hallucinat|trust(worthy)?\b|human[- ]in[- ]the[- ]loop/i, evidence: ["inv-guard", "ops-approve", "rag-acl", "fa-ground"] },
   { id: "customers", label: "Working directly with customers", pattern: /customer|client|stakeholder|forward[- ]deployed|\bfield\b|consult|user research|onsite|on-site/i, evidence: ["tu-discovery", "sg-demos", "vr-client"] },
   { id: "discovery", label: "Discovery and requirements", pattern: /discovery|requirements|scoping|\bscope\b|problem definition|translate business/i, evidence: ["tu-discovery", "sg-own"] },
   { id: "automation", label: "Workflow and process automation", pattern: /automat|\brpa\b|workflow|uipath|automation anywhere|business process|operations/i, evidence: ["tu-ship", "sg-savings", "vr-client"] },
   { id: "integrations", label: "APIs and integrations", pattern: /\bapis?\b|integrat|\brest\b|webhook|\bsdk/i, evidence: ["ops-mcp", "tu-crm", "inv-ship", "mm-lifecycle"] },
   { id: "crm", label: "CRM and go-to-market systems", pattern: /\bcrm\b|salesforce|hubspot|gohighlevel|revops|go-to-market|\bgtm\b|lifecycle|marketing automation/i, evidence: ["tu-crm", "mm-lifecycle", "mm-reactivation"] },
-  { id: "deploy", label: "Cloud deployment", pattern: /\bcloud\b|\bgcp\b|\baws\b|azure|deploy|docker|container|production/i, evidence: ["nyc-build", "inv-ship", "ops-recover"] },
+  { id: "deploy", label: "Cloud deployment", pattern: /\bcloud\b|\bgcp\b|\baws\b|azure|deploy|docker|container|production/i, evidence: ["inv-ship", "ops-recover", "rag-acl"] },
   { id: "web", label: "Full-stack web", pattern: /react|typescript|next\.?js|front-?end|full[- ]stack|javascript|fastapi|back-?end|web app/i, evidence: ["inv-ship", "rag-cite"] },
-  { id: "data", label: "SQL and data", pattern: /\bsql\b|data (model|pipeline|analysis|engineering)|pandas|analytics|dashboard|visuali[sz]/i, evidence: ["fa-ground", "nyc-rules", "inv-ship"] },
+  { id: "data", label: "SQL and data", pattern: /\bsql\b|data (model|pipeline|analysis|engineering)|pandas|analytics|dashboard|visuali[sz]/i, evidence: ["fa-ground", "rag-quality", "inv-ship"] },
   { id: "impact", label: "Measurable business impact", pattern: /\broi\b|impact|cost|savings|metrics|\bkpis?\b|business value|outcomes/i, evidence: ["sg-savings", "tu-ship", "sg-time"] },
   { id: "ownership", label: "End-to-end ownership", pattern: /end[- ]to[- ]end|ownership|\bown(s|ing)?\b|product (manage|owner|sense|thinking)|roadmap|autonomy/i, evidence: ["sg-own", "inv-handover"] },
-  { id: "prototype", label: "Fast prototypes and demos", pattern: /prototyp|\bpocs?\b|proof of concept|\bdemos?\b|0 ?(to|-) ?1|zero to one|fast[- ]paced|startup|ambigu/i, evidence: ["sg-demos", "nyc-build"] },
+  { id: "prototype", label: "Fast prototypes and demos", pattern: /prototyp|\bpocs?\b|proof of concept|\bdemos?\b|0 ?(to|-) ?1|zero to one|fast[- ]paced|startup|ambigu/i, evidence: ["sg-demos", "inv-handover"] },
   { id: "handover", label: "Documentation and enablement", pattern: /documentation|runbook|training|enablement|hand-?off|handover|onboard|technical writing/i, evidence: ["inv-handover", "sg-lead"] },
   { id: "lead", label: "Leadership and mentoring", pattern: /mentor|leadership|team lead|\blead (a|the)\b|coach/i, evidence: ["sg-lead", "sg-own"] },
-  { id: "domain", label: "Healthcare or finance operations", pattern: /healthcare|health ?tech|finance|financial|fintech|accounts payable|insurance|claims|real estate/i, evidence: ["sg-time", "inv-extract", "fa-ground", "nyc-rules"] },
+  { id: "domain", label: "Healthcare or finance operations", pattern: /healthcare|health ?tech|finance|financial|fintech|accounts payable|insurance|claims|real estate/i, evidence: ["sg-time", "inv-extract", "fa-ground"] },
 ];
 
 export const GAPS: Gap[] = [
